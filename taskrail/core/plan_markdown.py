@@ -124,7 +124,8 @@ class Reader:
             self.target()[ENTRY_LINES][self.key].append(number)
         elif self.key == NOTES:
             note, start = self.target()[NOTES]
-            self.target()[NOTES] = (f"{note} {line}".strip(), start)
+            note = f"{note} {line}".strip()
+            self.target()[NOTES] = (note, start)
         elif self.section == TASKS:
             self.target().setdefault(EXTRA, []).append(line)
         else:

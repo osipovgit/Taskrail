@@ -25,7 +25,8 @@ PREVIEW_LIMIT = 24000
 
 def render(path, outcome, outputs):
     """Status and independent stream previews; the full snapshot remains readable evidence."""
-    fields = [f"{name}: {outcome[name]}" for name in RESULT_FIELDS if name in outcome]
+    present = (name for name in RESULT_FIELDS if name in outcome)
+    fields = (f"{name}: {outcome[name]}" for name in present)
     streams = [
         f"{name}: {excerpt(outcome[name])}"
         for name in (*OUTPUT_FIELDS, "output")

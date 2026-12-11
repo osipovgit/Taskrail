@@ -65,7 +65,8 @@ def retain(run, target, packet):
 def observation(entry, target, position):
     """Use the same exact numbered line protocol as attributed model source reads."""
     lines = entry[LINES].items()
-    output = "\n".join(f"{number}: {line}" for number, line in lines)
+    numbered = (f"{number}: {line}" for number, line in lines)
+    output = "\n".join(numbered)
     return dict(
         tool="source_packet",
         input=source_input(entry),

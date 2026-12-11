@@ -65,9 +65,7 @@ def render(run, execution, state):
         }
         for module in selected
     ]
-    paragraphs = "\n".join(
-        f"{module['id']} v{module['version']}: {module['text']}" for module in selected
-    )
+    paragraphs = "\n".join("{id} v{version}: {text}".format_map(module) for module in selected)
     return f"Instruction modules:\n{paragraphs}"
 
 

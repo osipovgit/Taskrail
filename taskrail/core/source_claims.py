@@ -42,7 +42,8 @@ def cited_lines(claim, label):
     require(start <= end, f"{label}: reversed line range")
     source_bytes = file_bytes(claim["path"], label)
     lines = source_bytes.decode("utf-8").splitlines()
-    require(end <= len(lines), f"{label}: range outside source of {len(lines)} lines")
+    if end > len(lines):
+        raise ValueError(f"{label}: range outside source of {len(lines)} lines")
     excerpt = "\n".join(lines[start - 1 : end])
     return excerpt, hashlib.sha256(source_bytes).hexdigest()
 
