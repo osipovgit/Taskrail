@@ -255,4 +255,5 @@ def assign_requirements(text, delivery):
     meta = json.loads(header)
     meta["task_spec"][ASSIGNED_REQUIREMENTS] = delivery[ASSIGNED_REQUIREMENTS]
     meta["task_spec"][CONTEXT] = delivery[CONTEXT]
-    return f"{start}\n{json.dumps(meta, ensure_ascii=False, indent=2)}\n```{rest}"
+    header = json.dumps(meta, ensure_ascii=False, indent=2)
+    return f"{start}\n{header}\n```{rest}"

@@ -59,10 +59,11 @@ def combine(rows, label, row, stage):
 
 def numbered(findings, prefix):
     """Findings with their F<n> identities."""
-    numbered_findings = enumerate(findings, 1)
-    return [
-        dict(entry, id=entry.get("id", f"{prefix}{index}")) for index, entry in numbered_findings
-    ]
+    numbered_findings = []
+    for index, entry in enumerate(findings, 1):
+        identifier = entry.get("id", f"{prefix}{index}")
+        numbered_findings.append(dict(entry, id=identifier))
+    return numbered_findings
 
 
 def finding(requirement, path, explanation, identifiers):

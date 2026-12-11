@@ -38,8 +38,11 @@ def digest(name, location):
 
 def mentions(lines):
     """`count word` for each severity word, counting the lines that mention it."""
-    counts = {word: sum(word in line for line in lines) for word in SEVERITIES}
-    return ", ".join(f"{count} {word}" for word, count in counts.items())
+    mentions_by_severity = []
+    for word in SEVERITIES:
+        count = sum(word in line for line in lines)
+        mentions_by_severity.append(f"{count} {word}")
+    return ", ".join(mentions_by_severity)
 
 
 def ranked(found):

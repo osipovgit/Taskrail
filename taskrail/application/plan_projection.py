@@ -53,7 +53,8 @@ def labelled_scope(scope, named):
 
 def labels(requirements):
     """Requirement ID -> the R<n> label the task shows."""
-    return {entry["id"]: f"R{number}" for number, entry in enumerate(requirements, 1)}
+    numbered = enumerate(requirements, 1)
+    return {entry["id"]: f"R{number}" for number, entry in numbered}
 
 
 def diagnostic_changes(state, roots):
